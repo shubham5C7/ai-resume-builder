@@ -479,7 +479,11 @@ const skillsOptions = {
     { value: "vue", label: "Vue.js" },
     { value: "svelte", label: "Svelte" },
     { value: "gatsby", label: "Gatsby.js" },
-
+   { value: "tailwind", label: "Tailwind CSS" },
+  { value: "bootstrap", label: "Bootstrap" },
+  { value: "materialui", label: "Material UI" },
+  { value: "chakra", label: "Chakra UI" },
+  { value: "sass", label: "Sass / SCSS" },
     // Backend
     { value: "nodejs", label: "Node.js" },
     { value: "express", label: "Express.js" },
@@ -789,7 +793,7 @@ function shortenUrl(url) {
 }
 
 
-const ROUTES_PATH = {HOME : "/",FORM_SECTIONS : "/userDetails",PREVIEW :"/preview", RESUME_SUCCESS: "/success" }
+const ROUTES_PATH = {HOME : "/",FORM_SECTIONS : "/userDetails",PREVIEW :"/preview", RESUME_SUCCESS: "/resume-success" }
 
 
 export { SECTION_TITLES, getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles, isRequiredFieldsFilled, validateField, shortenUrl ,ROUTES_PATH }

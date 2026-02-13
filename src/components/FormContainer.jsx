@@ -91,11 +91,16 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
     );
   }
   // Previous Button Handler
-  function goBack() {
-    dispatch(updateBackRender());
-    // when th eform count 0 then prev-1 = -1 it will get issue
-    setSubmittedFormCount((prev) => Math.max(prev - 1, 0));
-  }
+function goBack() {
+  dispatch(updateBackRender());
+  
+  // Decrease the count and update localStorage
+  setSubmittedFormCount((prev) => {
+    const newCount = Math.max(prev - 1, 1);
+    localStorage.setItem("submittedFormCount", newCount);
+    return newCount;
+  });
+}
   // disable button
   useEffect(() => {
     // Check if required fields are filled
@@ -112,12 +117,13 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
     <div
       className={`${
         darkMode ? "bg-gray-600 text-white" : "bg-white text-gray-900"
-      } py-8 px-4 rounded-lg shadow-lg w-full transition-colors`}
+      } py-8 px-4 rounded-lg shadow-lg w-full h-full flex flex-col transition-colors overflow-hidden`}
     >
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto w-full h-full flex flex-col overflow-hidden">
         {/* Section Title */}
-        <h2 className="text-2xl font-bold mb-6">{sectionTitle}</h2>
+        <h2 className="text-2xl font-bold mb-4 flex-shrink-0">{sectionTitle}</h2>
         {/* Form */}
+ <div className="flex-1 overflow-y-auto scrollbar-hide">
         <form
           className={`${
             darkMode ? "bg-gray-800 shadow-lg text-white" : "bg-white shadow-md"
@@ -173,6 +179,7 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
             </button>
           </div>
         </form>
+</div>
       </div>
     </div>
   );
