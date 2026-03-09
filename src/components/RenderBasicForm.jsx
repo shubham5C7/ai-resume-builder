@@ -4,9 +4,9 @@ import MultiSelect from "./MultiSelect";
 import TextEditor from "./TextEditor";
 
 
-const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey }) => {
+const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey,errors}) => {
   const darkMode = useSelector((state) => state.theme);
-  console.log(questions, "render the questions ")
+  // console.log(questions, "render the questions ")
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
@@ -63,6 +63,13 @@ const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey }) 
               darkMode={darkMode} // Pass darkMode to Input
             />
           )}
+
+              {/* ERROR MESSAGE */}
+        {errors?.[item.id] && (
+          <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+            ⚠ {errors[item.id]}
+          </p>
+        )}
 
         </div>
       ))}

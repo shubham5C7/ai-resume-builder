@@ -4,8 +4,8 @@ function FormImage() {
   return (
     <div>
         <img
-                    src="https://files.catbox.moe/c19qnc.png"
-                    className="w-[380px] h-auto object-contain -mt-10"
+                    src="https://image2url.com/r2/default/images/1773073475692-4e3044b5-93e9-460b-8435-4924965c6325.png"
+                    className="w-[430px] h-auto object-contain"
                     alt="Uploading Details"
                 />
     </div>

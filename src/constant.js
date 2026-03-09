@@ -399,6 +399,7 @@ const templates = [
   { id: TEMPLATES_ID.TEMPLATE_2, src: "https://njvawavweamzvvakmsgn.supabase.co/storage/v1/object/public/accioresume/templateShumit.png" },
 ];
 
+
 const SECTION_TITLES = {
   [FORM_SECTIONS.INTRO]: "Personal Information",
   [FORM_SECTIONS.OBJECTIVE]: "Career Objective",
@@ -479,11 +480,7 @@ const skillsOptions = {
     { value: "vue", label: "Vue.js" },
     { value: "svelte", label: "Svelte" },
     { value: "gatsby", label: "Gatsby.js" },
-   { value: "tailwind", label: "Tailwind CSS" },
-  { value: "bootstrap", label: "Bootstrap" },
-  { value: "materialui", label: "Material UI" },
-  { value: "chakra", label: "Chakra UI" },
-  { value: "sass", label: "Sass / SCSS" },
+
     // Backend
     { value: "nodejs", label: "Node.js" },
     { value: "express", label: "Express.js" },
@@ -617,7 +614,7 @@ const customStyles = {
     color: "#9ca3af",
   }),
 
-  // 🔥 REQUIRED FOR DROPDOWN TO SHOW PROPERLY
+  //  REQUIRED FOR DROPDOWN TO SHOW PROPERLY
   menu: (provided) => ({
     ...provided,
     zIndex: 9999,
@@ -686,10 +683,9 @@ function validateField(item, allItems = []) {
 
 
   // EMAIL VALIDATION
-
-  if (item.type === "mail") {
+  if (item.type === "email") {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(value)) {
+    if (value && !emailPattern.test(value)) {
       return { valid: false, message: "Please enter a valid email address" };
     }
   }

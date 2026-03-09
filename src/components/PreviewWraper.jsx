@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import PreviewResume from './PreviewResume';
 import { useDispatch, useSelector } from 'react-redux';
-import { FORM_SECTIONS } from '../constant';
+import { FORM_SECTIONS } from "../constant";
 import { updateStoreData } from '../features/formDataSlice';
 import { dummyData } from '../dummyData';
-import useDragAndDrop from '../utils/dragAndDrop/dragAndDrop';
-import useResumeSection from '../utils/renderResume/renderResume.jsx';
+import useDragAndDrop from "../utils/dragAndDrop/dragAndDrop";
+import useResumeSection from "../utils/renderResume/renderResume";
 
 function PreviewWraper() {
     const data = useSelector((state) => state.formdata)
     // const data = dummyData
     const [userData, setUserData] = useState(data)
-    console.log(data, 'data from store in wrapper check')
+    // console.log(data, 'data from store in wrapper check')
 
     const dispatch = useDispatch()
 

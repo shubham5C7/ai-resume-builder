@@ -49,7 +49,7 @@ function PreviewResume({
 
 
 
-  console.log(userData,'resume data ')
+  // console.log(userData,'resume data ')
 
   return (
     <div

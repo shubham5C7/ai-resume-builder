@@ -51,12 +51,14 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
       // Mark all forms as filled
     localStorage.setItem("isAllFormsFilled", "true");
       navigate("/preview");
+      return; 
     }
     // Update count of form submitted count in local storage
     localStorage.setItem("submittedFormCount", submittedFormCount + 1);
 
     // Increase form submit count
     setSubmittedFormCount((prev) => prev + 1);
+  
   }
   // Update answer for each question in store
   function inputChange(text, item, subSectionKey = null) {
@@ -72,7 +74,7 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
       if (!result.valid) {
         // If field has error → store message
         copy[item.id] = result.message;
-        console.log("Item ID:", item.id);
+        // console.log("Item ID:", item.id);
       } else {
         // If field is correct  remove error
         delete copy[item.id];
@@ -91,23 +93,18 @@ function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
     );
   }
   // Previous Button Handler
-function goBack() {
-  dispatch(updateBackRender());
-  
-  // Decrease the count and update localStorage
-  setSubmittedFormCount((prev) => {
-    const newCount = Math.max(prev - 1, 1);
-    localStorage.setItem("submittedFormCount", newCount);
-    return newCount;
-  });
-}
+  function goBack() {
+    dispatch(updateBackRender());
+    // when th eform count 0 then prev-1 = -1 it will get issue
+    setSubmittedFormCount((prev) => Math.max(prev - 1, 1));
+  }
   // disable button
   useEffect(() => {
     // Check if required fields are filled
     const filled = isRequiredFieldsFilled(renderingArray);
     // Disable button if NOT filled
     setIsDisabled(!filled);
-    console.log("Fields filled?", filled);
+    // console.log("Fields filled?", filled);
 
   }, [renderingArray]);
 
@@ -116,17 +113,20 @@ function goBack() {
   return (
     <div
       className={`${
-        darkMode ? "bg-gray-600 text-white" : "bg-white text-gray-900"
-      } py-8 px-4 rounded-lg shadow-lg w-full h-full flex flex-col transition-colors overflow-hidden`}
+        darkMode 
+      ? "bg-gray-600 text-white " 
+      : "bg-gray-50 text-gray-800 border border-gray-200"
+      } py-2 px-2 rounded-lg shadow-2xl w-full transition-colors`}
     >
-      <div className="max-w-3xl mx-auto w-full h-full flex flex-col overflow-hidden">
+      <div className="max-w-3xl mx-auto">
         {/* Section Title */}
-        <h2 className="text-2xl font-bold mb-4 flex-shrink-0">{sectionTitle}</h2>
+        <h2 className={`text-2xl font-semibold mb-6 ml-2 ${darkMode ? "text-white" : "text-gray-800"}`}>{sectionTitle}</h2>
         {/* Form */}
- <div className="flex-1 overflow-y-auto scrollbar-hide">
         <form
           className={`${
-            darkMode ? "bg-gray-800 shadow-lg text-white" : "bg-white shadow-md"
+            darkMode
+            ? "bg-gray-800 shadow-xl text-white"
+            : "bg-white shadow-lg border border-gray-200"
           } p-6 rounded-lg transition-colors`}
           onSubmit={getData}
         >
@@ -162,7 +162,7 @@ function goBack() {
                 className={`${
                   darkMode
                     ? "bg-blue-500 hover:bg-blue-900 text-white"
-                    : "bg-red-600 hover:bg-rose-400 text-white"
+                    : "bg-blue-800 hover:bg-blue-700 text-white"
                 } absolute left-0 px-6 py-2.5 rounded-md font-medium cursor-pointer`}
               >
                 Previous
@@ -179,7 +179,6 @@ function goBack() {
             </button>
           </div>
         </form>
-</div>
       </div>
     </div>
   );
