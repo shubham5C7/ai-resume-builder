@@ -125,7 +125,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
         >
           <Editor
             key={isBulletPoint}
-            apiKey="x41uudr11m22k88qbdtfy3mxdv3pr64g6y3qpz5ais26h1py"
+             apiKey='j8bl7dzuvvkrs2og2grjdqqjy1mx9rmujnys1y6fwej0q21m'  // api key
             uploadcare_public_key="3b5f9e234c16d25c75a1"
             onInit={(evt, editor) => {
               editorRef.current = editor;
