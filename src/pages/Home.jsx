@@ -22,9 +22,9 @@ function Home() {
 
     let selectedQuestions
 
-    if (selectedTemplate.id === TEMPLATES_ID.TEMPLATE_1) {
+    if (selectedTemplate.id === TEMPLATES_ID.FRESHER) {
       selectedQuestions = templateOneInitialState
-    } else if (selectedTemplate.id === TEMPLATES_ID.TEMPLATE_2) {
+    } else if (selectedTemplate.id === TEMPLATES_ID.EXPERIENCED) {
       selectedQuestions = templateTwoInitialState
     }
 
@@ -39,8 +39,6 @@ function Home() {
 
     navigate("/userDetails");
   }
-
-
 
   // Remove data from local storage and store
   useEffect(() => {

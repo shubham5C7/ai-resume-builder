@@ -386,17 +386,21 @@ const initialState = {
 
 // Templates
 const TEMPLATES_ID = {
-  TEMPLATE_1: "template_1",
-  TEMPLATE_2: "template_2"
-
-}
+  FRESHER: "Fresher",
+  EXPERIENCED: "Experienced",
+};
 
 const templates = [
   {
-    id: TEMPLATES_ID.TEMPLATE_1,
+    id: TEMPLATES_ID.FRESHER,
+    label: "Fresher",
     src: "https://njvawavweamzvvakmsgn.supabase.co/storage/v1/object/public/accioresume/resume.png",
   },
-  { id: TEMPLATES_ID.TEMPLATE_2, src: "https://njvawavweamzvvakmsgn.supabase.co/storage/v1/object/public/accioresume/templateShumit.png" },
+  {
+    id: TEMPLATES_ID.EXPERIENCED,
+    label: "Experienced",
+    src: "https://njvawavweamzvvakmsgn.supabase.co/storage/v1/object/public/accioresume/templateShumit.png",
+  },
 ];
 
 
