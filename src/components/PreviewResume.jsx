@@ -90,7 +90,7 @@ function PreviewResume({
             flexWrap: "wrap",
           }}
         >
-          {iconsArr.map((item) => {
+          {iconsArr.map((item, index) => {
             const conf = CONTACT_MAP[item.displayQuestion] || {};
 
             return (
@@ -124,7 +124,7 @@ function PreviewResume({
                   </span>
                 )}
 
-                <span>|</span>
+                {index < iconsArr.length - 1 && <span>|</span>}
               </div>
             );
           })}
